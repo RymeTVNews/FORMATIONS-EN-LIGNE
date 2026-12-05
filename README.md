@@ -1,1 +1,70 @@
-# FORMATIONS-EN-LIGNE
+# Formation Claude Code — De débutant à expert 🤖
+
+Une formation complète, gratuite et en **français standard**, pour apprendre à utiliser
+**Claude Code** (l'assistant de programmation par intelligence artificielle d'Anthropic),
+du tout premier lancement jusqu'aux techniques d'expert.
+
+## ✨ Ce que contient la formation
+
+- **8 leçons progressives** : Débutant → Intermédiaire → Avancé → Expert
+- **Illustrations interactives et conviviales** (une par leçon + une image d'accueil)
+- **Narration audio** : chaque leçon est racontée à voix haute (français)
+- **Quiz** de vérification des connaissances à la fin de chaque leçon
+- **Suivi de progression** sauvegardé automatiquement dans le navigateur
+- Interface claire, sombre et accessible, fonctionnant sur ordinateur comme sur mobile
+
+## 📚 Plan des leçons
+
+| # | Leçon | Niveau | Durée |
+|---|-------|--------|-------|
+| 1 | Qu'est-ce que Claude Code ? | Débutant | 8 min |
+| 2 | Installation et premier lancement | Débutant | 10 min |
+| 3 | Donner vos premières instructions | Débutant | 12 min |
+| 4 | Les commandes essentielles (`/`) | Intermédiaire | 12 min |
+| 5 | Travailler sur un vrai projet | Intermédiaire | 15 min |
+| 6 | Les agents et le travail en parallèle | Avancé | 14 min |
+| 7 | Hooks, MCP et automatisation | Expert | 16 min |
+| 8 | Bonnes pratiques et workflows d'expert | Expert | 15 min |
+
+## 🚀 Comment ouvrir la formation
+
+Il s'agit d'un site web statique (aucune installation nécessaire pour la théorie).
+
+### Option 1 — Servir localement (recommandé)
+
+```bash
+cd FORMATIONS-EN-LIGNE
+python3 -m http.server 8000
+# puis ouvrez http://localhost:8000 dans votre navigateur
+```
+
+### Option 2 — Ouvrir directement
+
+Double-cliquez sur `index.html`. (La narration audio fonctionne mieux via un
+serveur local comme ci-dessus, certains navigateurs limitant l'audio en `file://`.)
+
+## 🗂️ Structure du projet
+
+```
+FORMATIONS-EN-LIGNE/
+├── index.html              # Page principale
+├── css/
+│   └── style.css           # Mise en forme et thème
+├── js/
+│   ├── lessons-data.js     # Contenu des 8 leçons (texte, quiz, médias)
+│   └── app.js              # Navigation, progression, lecteur audio, quiz
+└── assets/
+    ├── images/             # Illustrations (hero + 1 par leçon)
+    └── audio/              # Narration vocale (1 fichier par leçon)
+```
+
+## ✏️ Personnaliser
+
+- **Modifier le contenu** : éditez `js/lessons-data.js` (chaque leçon est un objet clair).
+- **Changer les images** : remplacez les fichiers dans `assets/images/`.
+- **Changer la narration** : remplacez les fichiers `assets/audio/lesson-N.mp3`.
+- **Ajuster le style** : éditez `css/style.css`.
+
+---
+Formation pédagogique. Les commandes concernent Claude Code installé sur votre
+propre ordinateur ; la théorie est accessible sans installation.

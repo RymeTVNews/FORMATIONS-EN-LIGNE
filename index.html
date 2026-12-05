@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation Claude Code — De débutant à expert</title>
+  <meta name="description" content="Formation complète et gratuite sur Claude Code, de débutant à expert. Leçons illustrées, interactives et racontées à voix haute en français." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Barre de chargement / accueil -->
+  <div id="welcome" class="welcome">
+    <div class="welcome-card">
+      <img src="assets/images/hero.png" alt="Assistant robot bienveillant qui aide à coder" class="welcome-hero" />
+      <h1>Formation <span>Claude Code</span></h1>
+      <p class="welcome-sub">De débutant à expert — en français, facile à comprendre.</p>
+      <ul class="welcome-points">
+        <li>📚 8 leçons progressives</li>
+        <li>🖼️ Illustrations interactives et conviviales</li>
+        <li>🔊 Narration audio avec une voix</li>
+        <li>✅ Quiz et suivi de progression</li>
+      </ul>
+      <button id="startBtn" class="btn-primary">Commencer la formation</button>
+      <p class="welcome-note">Aucune installation requise pour suivre la théorie. Les commandes s'appliquent à Claude Code installé sur votre ordinateur.</p>
+    </div>
+  </div>
+
+  <!-- Application -->
+  <div id="app" class="app hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <strong>Claude Code</strong>
+          <small>Formation complète</small>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-ring" id="progressRing" style="--p:0">
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-text">
+          <strong id="progressDone">0</strong> / <span id="progressTotal">8</span> leçons
+        </div>
+      </div>
+
+      <nav id="lessonNav" class="lesson-nav" aria-label="Liste des leçons"></nav>
+
+      <button id="resetBtn" class="btn-ghost" title="Réinitialiser la progression">↺ Réinitialiser</button>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="content">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" aria-label="Ouvrir le menu">☰</button>
+        <div class="topbar-title" id="topbarTitle">Chargement…</div>
+        <div class="topbar-actions">
+          <button id="prevBtn" class="btn-ghost">← Précédent</button>
+          <button id="nextBtn" class="btn-primary small">Suivant →</button>
+        </div>
+      </header>
+
+      <section id="lesson" class="lesson"></section>
+    </main>
+  </div>
+
+  <!-- Lightbox image -->
+  <div id="lightbox" class="lightbox hidden">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">×</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Lecteur audio flottant -->
+  <div id="audioBar" class="audio-bar hidden">
+    <button id="audioToggle" class="audio-btn" aria-label="Lire / pause">▶</button>
+    <div class="audio-meta">
+      <strong id="audioTitle">Narration</strong>
+      <div class="audio-wave" id="audioWave">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="audio-progress"><div id="audioProgress" class="audio-progress-fill"></div></div>
+    <span id="audioTime" class="audio-time">0:00</span>
+  </div>
+
+  <script src="js/lessons-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
