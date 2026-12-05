@@ -30,6 +30,10 @@ du tout premier lancement jusqu'aux techniques d'expert.
 
 Il s'agit d'un site web statique (aucune installation nécessaire pour la théorie).
 
+### Lien de la formation (prévisualisation en direct)
+
+🔗 **https://8000-ii9mz478ji32kqh5lms4d.e2b.app**
+
 ### Option 1 — Servir localement (recommandé)
 
 ```bash
