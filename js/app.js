@@ -118,8 +118,9 @@
 
     parts.push(`
       <div class="lesson-header">
-        <img src="${lesson.image}" alt="Illustration de la leçon : ${escapeHtml(lesson.title)}" class="lesson-image" data-zoom />
-        <div class="lesson-kicker">Leçon ${lesson.id} sur ${LESSONS.length}</div>
+        <div class="lesson-animation" id="lessonAnim">${buildLessonAnimation(lesson.id)}</div>
+        <p class="anim-hint">▶ Cliquez sur l'écran pour rejouer l'animation</p>
+        <div class="lesson-kicker">Leçon ${lesson.id} / ${LESSONS.length} · expliquée par votre professeur</div>
         <h1 class="lesson-title">${escapeHtml(lesson.title)}</h1>
         <div class="badges">
           <span class="badge level lvl-${lesson.level}">${lesson.level}</span>
@@ -202,10 +203,11 @@
       listenBtn.addEventListener("click", () => playAudio(lesson));
     }
 
-    // zoom image
-    const img = lessonEl.querySelector("[data-zoom]");
-    if (img) {
-      img.addEventListener("click", () => openLightbox(lesson.image));
+    // animation de la leçon (écran 2D)
+    const anim = lessonEl.querySelector("#lessonAnim .anim-stage");
+    if (anim) {
+      startLessonAnimation(anim);
+      anim.addEventListener("click", () => startLessonAnimation(anim));
     }
 
     // copier
@@ -410,4 +412,11 @@
   /* ---------- Init ---------- */
   buildNav();
   updateProgressUI();
+
+  // Animation d'accueil (écran 2D)
+  const wAnim = document.getElementById("welcomeAnim");
+  if (wAnim) {
+    wAnim.innerHTML = buildHeroAnimation();
+    startLessonAnimation(wAnim.querySelector(".anim-stage"));
+  }
 })();

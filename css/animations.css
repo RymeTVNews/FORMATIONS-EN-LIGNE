@@ -1,0 +1,177 @@
+/* ===========================================================
+   Animations 2D — un écran qui explique la formation
+   À la place des images : chaque leçon montre un moniteur
+   sur lequel apparaissent les fenêtres de Claude Code.
+   =========================================================== */
+
+.anim-stage { width: 100%; max-width: 380px; margin: 0 auto; }
+.anim-stage.hero { max-width: 300px; }
+
+.monitor {
+  background: linear-gradient(160deg, #2a2f4a, #161a2e);
+  border-radius: 18px;
+  padding: 12px 12px 0;
+  border: 1px solid #3a4068;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .45);
+}
+.monitor-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 6px 10px;
+}
+.monitor-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.r { background: #ff5f57; }
+.dot.y { background: #febc2e; }
+.dot.g { background: #28c840; }
+.bar-title { margin-left: 8px; font-size: .7rem; color: #a6acce; letter-spacing: .05em; }
+
+.screen {
+  background: #0a0d18;
+  border-radius: 10px;
+  height: 260px;
+  overflow: hidden;
+  padding: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: .7rem;
+}
+.stand {
+  width: 90px; height: 20px; margin: 0 auto;
+  background: linear-gradient(#2a2f4a, #161a2e);
+  border-radius: 0 0 8px 8px;
+}
+.base {
+  width: 150px; height: 9px; margin: 0 auto;
+  background: #22263c; border-radius: 8px;
+}
+
+/* ---------- Fenêtres ---------- */
+.win {
+  background: #12162a;
+  border: 1px solid #2c3150;
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(8px) scale(.96);
+}
+.anim-stage.run .win { animation: winIn .5s ease both var(--d, 0s); }
+.win-bar {
+  display: flex; align-items: center; gap: 6px;
+  background: #1b2038; padding: 4px 8px;
+  font-size: .6rem; color: #cfd4f5;
+  border-bottom: 1px solid #2c3150;
+}
+.wdot { width: 7px; height: 7px; border-radius: 50%; background: #5ad1c4; }
+.wtitle { font-weight: 600; letter-spacing: .02em; }
+.win-body { padding: 8px; color: #d7dbef; line-height: 1.5; }
+
+.prompt { color: #5ad1c4; font-weight: 700; }
+.cursor {
+  display: inline-block; width: 7px; height: 1em;
+  background: #8b7bff; margin-left: 2px; vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+.typed { white-space: pre-wrap; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes winIn { to { opacity: 1; transform: none; } }
+
+/* ---------- Bulles ---------- */
+.bubble {
+  border-radius: 10px; padding: 6px 9px;
+  font-size: .66rem; max-width: 92%; line-height: 1.45;
+  opacity: 0; transform: translateY(8px);
+}
+.anim-stage.run .bubble { animation: winIn .5s ease both var(--d, 0s); }
+.bubble.prof { background: #23304f; color: #eaf0ff; align-self: flex-start; }
+.bubble.claude { background: #1f3b34; color: #d6fff0; align-self: flex-end; }
+
+/* ---------- Progression / validation ---------- */
+.progress {
+  height: 6px; background: #0c1020; border-radius: 99px;
+  margin-top: 6px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, #8b7bff, #5ad1c4);
+}
+.anim-stage.run .progress-fill { animation: fill 2.2s ease both var(--d, .6s); }
+@keyframes fill { to { width: 100%; } }
+.ok { color: #5fd99a; margin-top: 4px; opacity: 0; }
+.anim-stage.run .ok { animation: fadeIn .4s ease both var(--d, 2.4s); }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ---------- Commandes ---------- */
+.cmd-item {
+  padding: 4px 8px; border-radius: 6px;
+  color: #cfd4f5; background: #0e1224; margin: 3px 0;
+  opacity: 0;
+}
+.anim-stage.run .cmd-item { animation: winIn .4s ease both var(--d, 0s); }
+.cmd-item.hl {
+  background: #2b2f4e; color: #fff;
+  box-shadow: 0 0 0 1px #8b7bff inset;
+}
+.badge-plan {
+  align-self: center; background: #2b2f4e; color: #ffd479;
+  padding: 3px 10px; border-radius: 99px; font-size: .62rem;
+  opacity: 0;
+}
+.anim-stage.run .badge-plan { animation: winIn .4s ease both var(--d, 1s); }
+
+/* ---------- Chat ---------- */
+.msg { border-radius: 6px; padding: 4px 7px; margin: 3px 0; font-size: .62rem; }
+.msg.user { background: #23304f; color: #eaf0ff; }
+.msg.claude { background: #1f3b34; color: #d6fff0; }
+
+/* ---------- Projet / arborescence ---------- */
+.tree { font-size: .66rem; color: #cfd4f5; line-height: 1.8; }
+.ok2 { color: #5fd99a; }
+
+/* ---------- Agents ---------- */
+.agents { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.win-agent { min-height: 56px; }
+.win-agent .win-body { font-size: .58rem; }
+
+/* ---------- MCP / Hooks ---------- */
+.mcp {
+  position: relative; display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; align-items: center; padding-top: 24px;
+}
+.node {
+  background: #1b2038; border: 1px solid #2c3150; border-radius: 8px;
+  padding: 6px 10px; font-size: .6rem; color: #eaf0ff;
+  opacity: 0; transform: scale(.8);
+}
+.anim-stage.run .node { animation: pop .5s ease both var(--d, 0s); }
+.node.center {
+  background: linear-gradient(135deg, #8b7bff, #5ad1c4);
+  color: #0c0f1d; font-weight: 700;
+}
+
+/* ---------- Checklist / réussite ---------- */
+.checklist {
+  display: flex; flex-direction: column; gap: 6px;
+  align-items: center; justify-content: center; height: 100%;
+}
+.check {
+  background: #0e1224; border: 1px solid #2c3150; border-radius: 8px;
+  padding: 5px 12px; color: #a6acce; font-size: .64rem;
+  opacity: 0; transform: translateX(-10px);
+}
+.anim-stage.run .check { animation: slideIn .4s ease both var(--d, 0s); }
+.anim-stage.run .check.done { color: #5fd99a; border-color: #2f6b4f; }
+.trophy { font-size: 1.7rem; opacity: 0; }
+.anim-stage.run .trophy { animation: pop .6s ease both var(--d, 1.6s); }
+
+@keyframes slideIn { to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6); } 100% { opacity: 1; transform: scale(1); } }
+
+/* ---------- Encadré animation ---------- */
+.lesson-animation { cursor: pointer; }
+.anim-hint {
+  text-align: center; font-size: .72rem; color: var(--muted);
+  margin: 10px 0 0;
+}
+.welcome-hero-anim { margin: 0 auto 8px; }
