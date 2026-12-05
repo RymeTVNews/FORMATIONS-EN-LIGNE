@@ -7,7 +7,7 @@ du tout premier lancement jusqu'aux techniques d'expert.
 ## ✨ Ce que contient la formation
 
 - **8 leçons progressives** : Débutant → Intermédiaire → Avancé → Expert
-- **Illustrations interactives et conviviales** (une par leçon + une image d'accueil)
+- **Animations 2D interactives** : un écran (moniteur) sur lequel la formation se déroule, avec les différentes fenêtres de Claude Code qui apparaissent (terminal, chat, commandes, projet, agents, hooks/MCP…)
 - **Narration audio** : chaque leçon est racontée à voix haute (français)
 - **Quiz** de vérification des connaissances à la fin de chaque leçon
 - **Suivi de progression** sauvegardé automatiquement dans le navigateur
@@ -53,21 +53,22 @@ serveur local comme ci-dessus, certains navigateurs limitant l'audio en `file://
 FORMATIONS-EN-LIGNE/
 ├── index.html              # Page principale
 ├── css/
-│   └── style.css           # Mise en forme et thème
+│   ├── style.css           # Mise en forme et thème
+│   └── animations.css      # Styles des animations 2D (écran, fenêtres)
 ├── js/
-│   ├── lessons-data.js     # Contenu des 8 leçons (texte, quiz, médias)
+│   ├── lessons-data.js     # Contenu des 8 leçons (texte, quiz)
+│   ├── animations.js       # Génération des écrans animés par leçon
 │   └── app.js              # Navigation, progression, lecteur audio, quiz
 └── assets/
-    ├── images/             # Illustrations (hero + 1 par leçon)
     └── audio/              # Narration vocale (1 fichier par leçon)
 ```
 
 ## ✏️ Personnaliser
 
 - **Modifier le contenu** : éditez `js/lessons-data.js` (chaque leçon est un objet clair).
-- **Changer les images** : remplacez les fichiers dans `assets/images/`.
+- **Changer les animations** : éditez `js/animations.js` (scènes de l'écran par leçon) et `css/animations.css`.
 - **Changer la narration** : remplacez les fichiers `assets/audio/lesson-N.mp3`.
-- **Ajuster le style** : éditez `css/style.css`.
+- **Ajuster le style** : éditez `css/style.css` et `css/animations.css`.
 
 ---
 Formation pédagogique. Les commandes concernent Claude Code installé sur votre
